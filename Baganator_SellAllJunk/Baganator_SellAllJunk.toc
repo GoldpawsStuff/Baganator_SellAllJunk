@@ -25,6 +25,6 @@
 ## LoadSavedVariablesFirst: 1
 ## AllowAddOnTableAccess: 1
 
-## X-Curse-Project-ID:
+## X-Curse-Project-ID: 1859278
 
 main.lua
