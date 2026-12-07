@@ -1,4 +1,4 @@
-This is a simple plugin for the inventory addon Baganator that sells all the extra items you've put into the `Junk` category when visiting Merchants and clicking the `Sell Junk` button in the Merchant window. It is compatible with Retail and Forever, since 
+This is a simple plugin for the inventory addon Baganator that sells all the extra items you've manually added to the `Junk` category when visiting Merchants and clicking the `Sell Junk` button in the Merchant window. It is compatible with Retail and Forever.
 
 ## Sponsor
 - GitHub: [github.com/sponsors/goldpawsstuff](https://github.com/sponsors/goldpawsstuff)
