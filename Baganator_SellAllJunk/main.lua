@@ -27,32 +27,6 @@ local addonName, ns = ...
 
 -- Extends the default merchant "Sell All Junk" button to also sell
 -- items manually marked in Baganator's Junk category.
-local function CollectBaganatorJunkItemIDs()
-	local junk = {}
-	local config = BAGANATOR_CONFIG
-	if not config or not config.Profiles then
-		return junk
-	end
-	local profileName = BAGANATOR_CURRENT_PROFILE or "DEFAULT"
-	local profile = config.Profiles[profileName]
-	if not profile then
-		return junk
-	end
-	local mods = profile.category_modifications
-	local junkMods = mods and mods.default_junk
-	local added = junkMods and junkMods.addedItems
-	if not added then
-		return junk
-	end
-	for key in pairs(added) do
-		local id = tonumber(key:match("^i:(%d+)$"))
-		if id then
-			junk[id] = true
-		end
-	end
-	return junk
-end
-
 local function ForEachBag(callback)
 	for bag = 0, NUM_BAG_SLOTS do
 		callback(bag)
@@ -112,32 +86,6 @@ local function HasSellableBaganatorJunk()
 		return false
 	end
 
-	for bag = 0, NUM_BAG_SLOTS do
-		local slots = C_Container.GetContainerNumSlots(bag)
-		for slot = 1, slots do
-			local itemID = C_Container.GetContainerItemID(bag, slot)
-			if itemID and junkIDs[itemID] then
-				local info = C_Container.GetContainerItemInfo(bag, slot)
-				if info and not info.isLocked and not info.hasNoValue then
-					return true
-				end
-			end
-		end
-	end
-
-	return false
-end
-
-local function HasSellableBaganatorJunk()
-	if not C_AddOns.IsAddOnLoaded("Baganator") then
-		return false
-	end
-
-	local junkIDs = CollectBaganatorJunkItemIDs()
-	if not next(junkIDs) then
-		return false
-	end
-
 	local found = false
 	ForEachBag(function(bag)
 		if found then return end
@@ -170,19 +118,6 @@ local function UpdateSellJunkButton()
 	end
 end
 
-local function SellInBag(bag)
-	local slots = C_Container.GetContainerNumSlots(bag)
-	for slot = 1, slots do
-		local itemID = C_Container.GetContainerItemID(bag, slot)
-		if itemID and junkIDs[itemID] then
-			local info = C_Container.GetContainerItemInfo(bag, slot)
-			if info and not info.isLocked and not info.hasNoValue then
-				C_Container.UseContainerItem(bag, slot)
-			end
-		end
-	end
-end
-
 local function SellBaganatorMarkedJunk()
 	if not MerchantFrame or not MerchantFrame:IsVisible() then
 		return
@@ -195,11 +130,19 @@ local function SellBaganatorMarkedJunk()
 		return
 	end
 
-	for bag = 0, NUM_BAG_SLOTS do
-		SellInBag(bag)
-	end
-	if C_Container.GetContainerNumSlots(5) and C_Container.GetContainerNumSlots(5) > 0 then
-		SellInBag(5)
+	for bag = 0, NUM_BAG_SLOTS + 1 do -- NUM_BAG_SLOTS is 4, Reagent bag is 5
+		local slots = C_Container.GetContainerNumSlots(bag)
+		if (slots) then
+			for slot = 1, slots do
+				local itemID = C_Container.GetContainerItemID(bag, slot)
+				if itemID and junkIDs[itemID] then
+					local info = C_Container.GetContainerItemInfo(bag, slot)
+					if info and not info.isLocked and not info.hasNoValue then
+						C_Container.UseContainerItem(bag, slot)
+					end
+				end
+			end
+		end
 	end
 
 	C_Timer.After(0.1, UpdateSellJunkButton)
