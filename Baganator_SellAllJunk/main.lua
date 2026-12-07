@@ -170,6 +170,19 @@ local function UpdateSellJunkButton()
 	end
 end
 
+local function SellInBag(bag)
+	local slots = C_Container.GetContainerNumSlots(bag)
+	for slot = 1, slots do
+		local itemID = C_Container.GetContainerItemID(bag, slot)
+		if itemID and junkIDs[itemID] then
+			local info = C_Container.GetContainerItemInfo(bag, slot)
+			if info and not info.isLocked and not info.hasNoValue then
+				C_Container.UseContainerItem(bag, slot)
+			end
+		end
+	end
+end
+
 local function SellBaganatorMarkedJunk()
 	if not MerchantFrame or not MerchantFrame:IsVisible() then
 		return
@@ -180,19 +193,6 @@ local function SellBaganatorMarkedJunk()
 	local junkIDs = CollectBaganatorJunkItemIDs()
 	if not next(junkIDs) then
 		return
-	end
-
-	local function SellInBag(bag)
-		local slots = C_Container.GetContainerNumSlots(bag)
-		for slot = 1, slots do
-			local itemID = C_Container.GetContainerItemID(bag, slot)
-			if itemID and junkIDs[itemID] then
-				local info = C_Container.GetContainerItemInfo(bag, slot)
-				if info and not info.isLocked and not info.hasNoValue then
-					C_Container.UseContainerItem(bag, slot)
-				end
-			end
-		end
 	end
 
 	for bag = 0, NUM_BAG_SLOTS do
