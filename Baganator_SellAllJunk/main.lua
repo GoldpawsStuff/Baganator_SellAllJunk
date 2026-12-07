@@ -53,6 +53,55 @@ local function CollectBaganatorJunkItemIDs()
 	return junk
 end
 
+local function ForEachBag(callback)
+	for bag = 0, NUM_BAG_SLOTS do
+		callback(bag)
+	end
+	-- Reagent bag (Retail/Forever)
+	if C_Container.GetContainerNumSlots(5) and C_Container.GetContainerNumSlots(5) > 0 then
+		callback(5)
+	end
+end
+
+local function CollectBaganatorJunkItemIDs()
+	local junk = {}
+	local config = BAGANATOR_CONFIG
+	if not config or not config.Profiles then
+		return junk
+	end
+
+	local profileName = BAGANATOR_CURRENT_PROFILE
+	local profile = profileName and config.Profiles[profileName]
+	if not profile then
+		-- Fall back to the first profile that actually has data
+		for name, p in pairs(config.Profiles) do
+			if p and p.category_modifications then
+				profileName = name
+				profile = p
+				break
+			end
+		end
+	end
+	if not profile then
+		return junk
+	end
+
+	local mods = profile.category_modifications
+	local junkMods = mods and mods.default_junk
+	local added = junkMods and junkMods.addedItems
+	if not added then
+		return junk
+	end
+
+	for key in pairs(added) do
+		local id = tonumber(key:match("^i:(%d+)$"))
+		if id then
+			junk[id] = true
+		end
+	end
+	return junk
+end
+
 local function HasSellableBaganatorJunk()
 	if not C_AddOns.IsAddOnLoaded("Baganator") then
 		return false
@@ -79,14 +128,39 @@ local function HasSellableBaganatorJunk()
 	return false
 end
 
+local function HasSellableBaganatorJunk()
+	if not C_AddOns.IsAddOnLoaded("Baganator") then
+		return false
+	end
+
+	local junkIDs = CollectBaganatorJunkItemIDs()
+	if not next(junkIDs) then
+		return false
+	end
+
+	local found = false
+	ForEachBag(function(bag)
+		if found then return end
+		local slots = C_Container.GetContainerNumSlots(bag)
+		for slot = 1, slots do
+			local itemID = C_Container.GetContainerItemID(bag, slot)
+			if itemID and junkIDs[itemID] then
+				local info = C_Container.GetContainerItemInfo(bag, slot)
+				if info and not info.isLocked and not info.hasNoValue then
+					found = true
+					return
+				end
+			end
+		end
+	end)
+	return found
+end
+
 local function UpdateSellJunkButton()
 	if not MerchantSellAllJunkButton then return end
 	if not MerchantFrame or not MerchantFrame:IsShown() then return end
-	if not (C_MerchantFrame and C_MerchantFrame.IsSellAllJunkEnabled and C_MerchantFrame.IsSellAllJunkEnabled()) then
-		return
-	end
 
-	local hasGray = (C_MerchantFrame.GetNumJunkItems and C_MerchantFrame.GetNumJunkItems() or 0) > 0
+	local hasGray = (C_MerchantFrame and C_MerchantFrame.GetNumJunkItems and C_MerchantFrame.GetNumJunkItems() or 0) > 0
 	local hasCustom = HasSellableBaganatorJunk()
 	local shouldEnable = hasGray or hasCustom
 
@@ -107,7 +181,8 @@ local function SellBaganatorMarkedJunk()
 	if not next(junkIDs) then
 		return
 	end
-	for bag = 0, NUM_BAG_SLOTS do
+
+	local function SellInBag(bag)
 		local slots = C_Container.GetContainerNumSlots(bag)
 		for slot = 1, slots do
 			local itemID = C_Container.GetContainerItemID(bag, slot)
@@ -119,7 +194,14 @@ local function SellBaganatorMarkedJunk()
 			end
 		end
 	end
-	-- Bags have not updated yet; refresh the button once they settle
+
+	for bag = 0, NUM_BAG_SLOTS do
+		SellInBag(bag)
+	end
+	if C_Container.GetContainerNumSlots(5) and C_Container.GetContainerNumSlots(5) > 0 then
+		SellInBag(5)
+	end
+
 	C_Timer.After(0.1, UpdateSellJunkButton)
 end
 
