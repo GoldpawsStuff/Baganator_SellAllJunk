@@ -5,7 +5,7 @@
 ## PlainTitle: Baganator: SellAllJunk
 ## Author: Lars Norberg
 ## Notes: A plugin for Baginator that also sells items manually marked as Junk when visiting vendors.
-## Version: 1.0.0-Alpha
+## Version: 1.0.1-Release
 ## RequiredDeps: Baganator
 
 # https://warcraft.wiki.gg/wiki/Addon_Categories
