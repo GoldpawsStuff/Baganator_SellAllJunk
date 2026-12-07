@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.0.3-Release]
+### Changed
+- All custom Junk items are now desaturated if the user has chosen to do so in the Baganator settings, and marked with a gold coin icon.
+
 ## [1.0.2-Release]
 ### Fixed
 - Don't nest functions. Have more coffee when coding to avoid things like this happening.

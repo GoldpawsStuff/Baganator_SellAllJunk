@@ -175,3 +175,30 @@ f:SetScript("OnEvent", function(_, event)
 		UpdateSellJunkButton()
 	end
 end)
+
+local function RegisterJunkPlugin()
+	if not Baganator or not Baganator.API or not Baganator.API.RegisterJunkPlugin then
+		return
+	end
+	Baganator.API.RegisterJunkPlugin("Sell All Junk", "sellalljunk", function(bagID, slotID, itemID)
+		if not itemID then
+			return false
+		end
+		local junkIDs = CollectBaganatorJunkItemIDs()
+		return junkIDs[itemID] == true
+	end)
+end
+
+if C_AddOns.IsAddOnLoaded("Baganator") then
+	RegisterJunkPlugin()
+else
+	local loader = CreateFrame("Frame")
+	loader:RegisterEvent("ADDON_LOADED")
+	loader:SetScript("OnEvent", function(_, _, name)
+		if name == "Baganator" then
+			RegisterJunkPlugin()
+			loader:UnregisterAllEvents()
+		end
+	end)
+end
+
