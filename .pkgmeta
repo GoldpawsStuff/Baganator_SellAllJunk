@@ -1,0 +1,17 @@
+package-as: Baganator_SellAllJunk
+enable-nolib-creation: no
+
+move-folders:
+    Baganator_SellAllJunk/Baganator_SellAllJunk: Baganator_SellAllJunk
+
+manual-changelog:
+    filename: CHANGELOG.md
+    markup-type: markdown
+
+license-output: LICENSE.txt
+
+ignore:
+    - CHANGELOG.md
+    - CODE_OF_CONDUCT.md
+    - README.md
+    - LICENSE.md

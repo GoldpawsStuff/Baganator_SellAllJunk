@@ -1,0 +1,30 @@
+## Interface: 120107, 120105, 120100, 16001
+## IconTexture: Interface\AddOns\Baganator\Assets\Currency.png
+
+## Title: Baganator: |cfff0f0f0SellAllJunk|r
+## PlainTitle: Baganator: SellAllJunk
+## Author: Lars Norberg
+## Notes: A plugin for Baginator that also sells items manually marked as Junk when visiting vendors.
+## Version: 1.0.0-Alpha
+## RequiredDeps: Baganator
+
+# https://warcraft.wiki.gg/wiki/Addon_Categories
+## Category: Inventory
+## Category-deDE: Inventar
+## Category-esES: Inventario
+## Category-esMX: Inventario
+## Category-frFR: Inventaire
+## Category-itIT: Inventario
+## Category-koKR: 소지품
+## Category-ptBR: Inventário
+## Category-ruRU: Инвентарь
+## Category-zhCN: 物品栏
+## Category-zhTW: 物品欄
+
+## SavedVariables: Baganator_SellAllJunk_DB
+## LoadSavedVariablesFirst: 1
+## AllowAddOnTableAccess: 1
+
+## X-Curse-Project-ID:
+
+main.lua
