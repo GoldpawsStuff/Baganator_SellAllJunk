@@ -1,11 +1,11 @@
-## Interface: 120107, 120105, 120100, 16001
+## Interface: 120107, 120105, 120100, 50504, 20506, 16001, 11509
 ## IconTexture: Interface\AddOns\Baganator\Assets\Currency.png
 
 ## Title: Baganator: |cfff0f0f0SellAllJunk|r
 ## PlainTitle: Baganator: SellAllJunk
 ## Author: Lars Norberg
 ## Notes: A plugin for Baginator that also sells items manually marked as Junk when visiting vendors.
-## Version: 1.0.3-Release
+## Version: 1.0.4-Release
 ## RequiredDeps: Baganator
 
 # https://warcraft.wiki.gg/wiki/Addon_Categories

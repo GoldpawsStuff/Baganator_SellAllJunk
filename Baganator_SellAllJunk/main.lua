@@ -160,21 +160,23 @@ if C_MerchantFrame and C_MerchantFrame.SellAllJunkItems then
 	end)
 end
 
-local f = CreateFrame("Frame")
-f:RegisterEvent("MERCHANT_SHOW")
-f:RegisterEvent("MERCHANT_UPDATE")
-f:RegisterEvent("BAG_UPDATE_DELAYED")
-f:SetScript("OnEvent", function(_, event)
-	if event == "MERCHANT_SHOW" then
-		C_Timer.After(0, UpdateSellJunkButton)
-	elseif event == "BAG_UPDATE_DELAYED" then
-		if MerchantFrame and MerchantFrame:IsShown() then
+if (MerchantSellAllJunkButton) then
+	local f = CreateFrame("Frame")
+	f:RegisterEvent("MERCHANT_SHOW")
+	f:RegisterEvent("MERCHANT_UPDATE")
+	f:RegisterEvent("BAG_UPDATE_DELAYED")
+	f:SetScript("OnEvent", function(_, event)
+		if event == "MERCHANT_SHOW" then
+			C_Timer.After(0, UpdateSellJunkButton)
+		elseif event == "BAG_UPDATE_DELAYED" then
+			if MerchantFrame and MerchantFrame:IsShown() then
+				UpdateSellJunkButton()
+			end
+		else
 			UpdateSellJunkButton()
 		end
-	else
-		UpdateSellJunkButton()
-	end
-end)
+	end)
+end
 
 local function RegisterJunkPlugin()
 	if not Baganator or not Baganator.API or not Baganator.API.RegisterJunkPlugin then
